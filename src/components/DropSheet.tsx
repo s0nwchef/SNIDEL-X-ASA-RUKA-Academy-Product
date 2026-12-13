@@ -10,12 +10,13 @@ import {
 } from '@/lib/motion';
 import { DropMorphCard } from './DropMorphCard';
 import { EditionSwitcher } from './EditionSwitcher';
+import type { DropOrigin } from './LiquidDropOverlay';
 
 interface DropSheetProps {
   looks: CapsuleLook[];
   subtitle: string;
   editionId: EditionId;
-  onChangeEdition: (id: EditionId) => void;
+  onChangeEdition: (id: EditionId, origin?: DropOrigin) => void;
   onQuickView: (look: CapsuleLook) => void;
 }
 

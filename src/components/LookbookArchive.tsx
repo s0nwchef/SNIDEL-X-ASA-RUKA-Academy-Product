@@ -6,6 +6,7 @@ import { EDITORIAL_EASE } from '@/lib/motion';
 import { ArchiveMorphCard } from './ArchiveMorphCard';
 import { EditionSwitcher } from './EditionSwitcher';
 import { EditorialImage } from './EditorialImage';
+import type { DropOrigin } from './LiquidDropOverlay';
 
 type ArchiveFilter = 'ALL' | 'DUO' | 'ASA' | 'RUKA';
 const ARCHIVE_FILTERS: ArchiveFilter[] = ['ALL', 'DUO', 'ASA', 'RUKA'];
@@ -20,7 +21,7 @@ interface LookbookArchiveProps {
   photos?: LookbookPhoto[];
   subtitle?: string;
   editionId: EditionId;
-  onChangeEdition: (id: EditionId) => void;
+  onChangeEdition: (id: EditionId, origin?: DropOrigin) => void;
 }
 
 export function LookbookArchive({

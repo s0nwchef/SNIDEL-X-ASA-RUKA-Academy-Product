@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import type { EditionId } from '@/data/capsule';
 import { EditionSwitcher } from './EditionSwitcher';
+import type { DropOrigin } from './LiquidDropOverlay';
 
 interface NavbarProps {
   scrolled: boolean;
   heroInk: 'dark' | 'light';
   editionId: EditionId;
   officialUrl: string;
-  onChangeEdition: (id: EditionId) => void;
+  onChangeEdition: (id: EditionId, origin?: DropOrigin) => void;
 }
 
 const NAV_LINKS = [
@@ -163,8 +164,8 @@ export function Navbar({
             <EditionSwitcher
               variant="nav"
               editionId={editionId}
-              onChange={(id) => {
-                onChangeEdition(id);
+              onChange={(id, origin) => {
+                onChangeEdition(id, origin);
                 setMobileOpen(false);
               }}
               className="w-full justify-between"

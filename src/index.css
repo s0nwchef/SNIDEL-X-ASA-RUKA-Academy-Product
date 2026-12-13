@@ -213,6 +213,46 @@ body {
   height: 7px;
 }
 
+/* Smooth liquid water-drop View Transition for edition switching */
+@keyframes liquidRingExpand {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.06);
+    opacity: 0.72;
+  }
+  55% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+::view-transition-group(liquid-drop-overlay) {
+  z-index: 3;
+  pointer-events: none;
+}
+
+::view-transition-old(liquid-drop-overlay),
+::view-transition-new(liquid-drop-overlay) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Native <dialog> top-layer backdrop styling */
 dialog.editorial-dialog::backdrop {
   background-color: rgba(31, 27, 26, 0.42);
@@ -227,7 +267,8 @@ dialog.editorial-dialog::backdrop {
   .animate-marquee-fast,
   .animate-scroll-drop,
   .animate-star-spin,
-  .animate-sticker-wobble {
+  .animate-sticker-wobble,
+  .animate-liquid-ring {
     animation: none !important;
   }
   .editorial-img {

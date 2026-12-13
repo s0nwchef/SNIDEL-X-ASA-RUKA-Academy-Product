@@ -1,8 +1,11 @@
+import { useId, type MouseEvent } from 'react';
+import { motion } from 'motion/react';
 import { EDITION_LIST, type EditionId } from '@/data/capsule';
+import type { DropOrigin } from './LiquidDropOverlay';
 
 interface EditionSwitcherProps {
   editionId: EditionId;
-  onChange: (id: EditionId) => void;
+  onChange: (id: EditionId, origin?: DropOrigin) => void;
   variant?: 'nav' | 'section';
   className?: string;
 }
@@ -18,7 +21,17 @@ export function EditionSwitcher({
   variant = 'section',
   className = '',
 }: EditionSwitcherProps) {
+  const uid = useId();
   const isNav = variant === 'nav';
+
+  const handleSelect = (e: MouseEvent<HTMLButtonElement>, id: EditionId) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const hasPointer = e.clientX !== 0 || e.clientY !== 0;
+    const origin: DropOrigin = hasPointer
+      ? { x: e.clientX, y: e.clientY }
+      : { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    onChange(id, origin);
+  };
 
   return (
     <div
@@ -35,18 +48,26 @@ export function EditionSwitcher({
             type="button"
             role="tab"
             aria-selected={active}
-            onClick={() => onChange(ed.id)}
-            className={`cursor-pointer whitespace-nowrap rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F1B1A] ${
+            onClick={(e) => handleSelect(e, ed.id)}
+            className={`relative isolate cursor-pointer whitespace-nowrap rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F1B1A] ${
               isNav
                 ? 'px-3 py-1 text-[9.5px] font-semibold tracking-[0.14em] uppercase'
                 : 'px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase sm:px-4'
             } ${
               active
-                ? 'bg-[#1F1B1A] text-[#FAF7F2]'
+                ? 'text-[#FAF7F2]'
                 : 'text-[#4A4340] hover:text-[#1F1B1A]'
             }`}
           >
-            {label}
+            {active ? (
+              <motion.span
+                layoutId={`edition-drop-pill-${uid}`}
+                transition={{ type: 'spring', stiffness: 340, damping: 27, mass: 0.85 }}
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 rounded-full bg-[#1F1B1A]"
+              />
+            ) : null}
+            <span className="relative z-10">{label}</span>
           </button>
         );
       })}
