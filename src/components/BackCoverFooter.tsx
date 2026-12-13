@@ -3,7 +3,15 @@ import { ArrowUpRight } from 'lucide-react';
 import { FOOTER_COLUMNS, SNIDEL_LINKS } from '@/data/capsule';
 import { gsap, GSAP_EDITORIAL_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 
-export function BackCoverFooter() {
+interface BackCoverFooterProps {
+  officialUrl?: string;
+  editionLabel?: string;
+}
+
+export function BackCoverFooter({
+  officialUrl = SNIDEL_LINKS.mySelectFeature,
+  editionLabel = '1023 · MY SELECT',
+}: BackCoverFooterProps) {
   const footerRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -102,21 +110,30 @@ export function BackCoverFooter() {
 
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href={SNIDEL_LINKS.mySelectFeature}
+              href={officialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#1F1B1A] bg-[#1F1B1A] px-6 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#FAF7F2] uppercase transition-colors duration-200 hover:border-[#7A6658] hover:bg-[#7A6658]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1F1B1A] bg-[#1F1B1A] px-5 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#FAF7F2] uppercase transition-colors duration-200 hover:border-[#7A6658] hover:bg-[#7A6658]"
             >
-              <span>MY SELECT Feature</span>
+              <span>{editionLabel}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <a
-              href={SNIDEL_LINKS.officialHome}
+              href={SNIDEL_LINKS.mySelectFeature}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C9BC] bg-white px-6 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#1F1B1A] uppercase transition-colors duration-200 hover:border-[#1F1B1A]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C9BC] bg-white px-5 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#1F1B1A] uppercase transition-colors duration-200 hover:border-[#1F1B1A]"
             >
-              <span>SNIDEL Official</span>
+              <span>1023 Feature</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={SNIDEL_LINKS.holidayEdition1201}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C9BC] bg-white px-5 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#1F1B1A] uppercase transition-colors duration-200 hover:border-[#1F1B1A]"
+            >
+              <span>1201 Holiday</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>

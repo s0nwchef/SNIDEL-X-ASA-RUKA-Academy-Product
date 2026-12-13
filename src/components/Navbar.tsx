@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { SNIDEL_LINKS } from '@/data/capsule';
+import type { EditionId } from '@/data/capsule';
+import { EditionSwitcher } from './EditionSwitcher';
 
 interface NavbarProps {
   scrolled: boolean;
   heroInk: 'dark' | 'light';
+  editionId: EditionId;
+  officialUrl: string;
+  onChangeEdition: (id: EditionId) => void;
 }
 
 const NAV_LINKS = [
@@ -14,7 +18,13 @@ const NAV_LINKS = [
   { label: 'Official', href: '#footer' },
 ] as const;
 
-export function Navbar({ scrolled, heroInk }: NavbarProps) {
+export function Navbar({
+  scrolled,
+  heroInk,
+  editionId,
+  officialUrl,
+  onChangeEdition,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
 
@@ -60,22 +70,24 @@ export function Navbar({ scrolled, heroInk }: NavbarProps) {
     <>
       <nav
         aria-label="Primary navigation"
-        className={`fixed top-0 right-0 left-0 z-50 flex items-center justify-between transition-[background-color,backdrop-filter,border-color,padding,color] duration-400 ease-out ${
+        className={`fixed top-0 right-0 left-0 z-50 flex items-center justify-between gap-4 transition-[background-color,backdrop-filter,border-color,padding,color] duration-400 ease-out ${
           scrolled
-            ? 'border-b border-[#D4C9BC]/70 bg-[#FAF7F2]/85 px-6 py-3.5 backdrop-blur-xl backdrop-saturate-[160%] md:px-14'
-            : 'border-b border-transparent bg-transparent px-6 py-6 md:px-14 md:py-7'
+            ? 'border-b border-[#D4C9BC]/70 bg-[#FAF7F2]/88 px-6 py-3.5 backdrop-blur-xl backdrop-saturate-[160%] md:px-10 lg:px-14'
+            : 'border-b border-transparent bg-transparent px-6 py-5 md:px-10 md:py-6 lg:px-14'
         } ${inkClass}`}
       >
         <a
           href="#hero"
           onClick={(e) => handleNavClick(e, '#hero')}
-          className="font-display text-2xl font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current md:text-[1.75rem]"
+          className="shrink-0 font-display text-2xl font-medium tracking-[0.12em] uppercase transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current md:text-[1.65rem]"
         >
           SNIDEL <span className="font-light italic opacity-60">×</span> ASA &amp; RUKA
         </a>
 
-        <div className="hidden items-center gap-9 md:flex">
-          <ul className="flex items-center gap-8">
+        <div className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <EditionSwitcher variant="nav" editionId={editionId} onChange={onChangeEdition} />
+
+          <ul className="flex items-center gap-6 xl:gap-7">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <a
@@ -90,19 +102,19 @@ export function Navbar({ scrolled, heroInk }: NavbarProps) {
           </ul>
 
           <a
-            href={SNIDEL_LINKS.mySelectFeature}
+            href={officialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#1F1B1A]/35 px-5 py-2 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors duration-200 hover:border-[#1F1B1A] hover:bg-[#1F1B1A] hover:text-[#FAF7F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#1F1B1A]/35 px-5 py-2 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors duration-200 hover:border-[#1F1B1A] hover:bg-[#1F1B1A] hover:text-[#FAF7F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
           >
             <span>Official Site</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-3 lg:hidden">
           <a
-            href={SNIDEL_LINKS.mySelectFeature}
+            href={officialUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded-full border border-[#1F1B1A]/35 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
@@ -144,7 +156,22 @@ export function Navbar({ scrolled, heroInk }: NavbarProps) {
             </button>
           </div>
 
-          <ul className="my-auto flex flex-col gap-5 py-8">
+          <div className="pt-5">
+            <span className="mb-2 block text-[10px] font-semibold tracking-[0.2em] text-[#7A6658] uppercase">
+              Campaign Edition
+            </span>
+            <EditionSwitcher
+              variant="nav"
+              editionId={editionId}
+              onChange={(id) => {
+                onChangeEdition(id);
+                setMobileOpen(false);
+              }}
+              className="w-full justify-between"
+            />
+          </div>
+
+          <ul className="my-auto flex flex-col gap-5 py-6">
             {NAV_LINKS.map((link, idx) => (
               <li key={link.label}>
                 <a
@@ -166,7 +193,7 @@ export function Navbar({ scrolled, heroInk }: NavbarProps) {
 
           <div className="space-y-3 border-t border-[#D4C9BC]/70 pt-4">
             <a
-              href={SNIDEL_LINKS.mySelectFeature}
+              href={officialUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1F1B1A] px-4 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#FAF7F2] uppercase"

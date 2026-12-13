@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import type { CapsuleLook, EditFilter } from '@/data/capsule';
+import type { CapsuleLook, EditFilter, EditionId } from '@/data/capsule';
 import {
   EDITORIAL_EASE,
   gsap,
@@ -9,15 +9,25 @@ import {
   useGSAP,
 } from '@/lib/motion';
 import { DropMorphCard } from './DropMorphCard';
+import { EditionSwitcher } from './EditionSwitcher';
 
 interface DropSheetProps {
   looks: CapsuleLook[];
+  subtitle: string;
+  editionId: EditionId;
+  onChangeEdition: (id: EditionId) => void;
   onQuickView: (look: CapsuleLook) => void;
 }
 
 const FILTERS: EditFilter[] = ['ALL', 'ASA EDIT', 'RUKA EDIT', 'DUO EDIT'];
 
-export function DropSheet({ looks, onQuickView }: DropSheetProps) {
+export function DropSheet({
+  looks,
+  subtitle,
+  editionId,
+  onChangeEdition,
+  onQuickView,
+}: DropSheetProps) {
   const [activeFilter, setActiveFilter] = useState<EditFilter>('ALL');
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -69,20 +79,18 @@ export function DropSheet({ looks, onQuickView }: DropSheetProps) {
         },
       });
     },
-    { scope: sectionRef, dependencies: [] }
+    { scope: sectionRef, dependencies: [editionId] }
   );
 
   return (
     <section ref={sectionRef} id="collections" className="bg-[#FAF7F2] pt-24 pb-20">
       {/* 3-Column SNIDEL Collections Header */}
-      <div className="drop-header grid grid-cols-1 items-end gap-6 px-[5vw] pb-14 md:grid-cols-[1fr_1.5fr_1fr]">
+      <div className="drop-header grid grid-cols-1 items-end gap-6 px-[5vw] pb-14 md:grid-cols-[1fr_1.35fr_1.15fr]">
         <div className="drop-header-reveal">
           <span className="block text-[11px] font-medium tracking-[0.26em] text-[#7A6658] uppercase">
-            AW26 · Look Index
+            AW26 · Look Index · Issue {editionId}
           </span>
-          <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#4A4340]">
-            SNIDEL × BABYMONSTER MY SELECT starring RUKA &amp; ASA. Hover or tap any full-bleed portrait to reveal the garment silhouette and atelier notes.
-          </p>
+          <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#4A4340]">{subtitle}</p>
         </div>
 
         <h2
@@ -94,7 +102,7 @@ export function DropSheet({ looks, onQuickView }: DropSheetProps) {
           <span className="font-light italic text-[#7A6658]">Drop</span> Sheet
         </h2>
 
-        <div className="drop-header-reveal flex flex-col items-start gap-4 md:items-end">
+        <div className="drop-header-reveal flex flex-col items-start gap-3.5 md:items-end">
           <div className="flex items-baseline gap-3">
             <span className="font-display text-5xl font-normal leading-none text-[#9E5A69] tabular-nums">
               0{visibleLooks.length}
@@ -105,6 +113,8 @@ export function DropSheet({ looks, onQuickView }: DropSheetProps) {
               Archive
             </span>
           </div>
+
+          <EditionSwitcher variant="section" editionId={editionId} onChange={onChangeEdition} />
 
           <div role="tablist" aria-label="Filter looks by edit" className="flex flex-wrap gap-2">
             {FILTERS.map((filter) => {
@@ -137,7 +147,7 @@ export function DropSheet({ looks, onQuickView }: DropSheetProps) {
             No Looks Match This Filter
           </p>
           <p className="mt-2 text-xs text-[#4A4340]">
-            Reset to view all 04 MY SELECT silhouettes.
+            Reset to view all 0{looks.length} silhouettes in Issue {editionId}.
           </p>
           <button
             type="button"
@@ -170,7 +180,9 @@ export function DropSheet({ looks, onQuickView }: DropSheetProps) {
 
       {/* Collections Bottom Strip */}
       <div className="drop-footer flex flex-wrap items-center justify-between gap-4 px-[5vw] pt-10 text-xs tracking-[0.2em] uppercase">
-        <span className="text-[#7A6658]">04 Editorial Silhouettes · Non-Commercial Lookbook Study</span>
+        <span className="text-[#7A6658]">
+          0{looks.length} Editorial Silhouettes · Non-Commercial Lookbook Study
+        </span>
         <a
           href="#archive"
           onClick={(e) => {

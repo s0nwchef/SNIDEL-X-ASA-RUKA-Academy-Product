@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { CAPSULE_LOOKS, type CapsuleLook } from '@/data/capsule';
+import { useCallback, useEffect, useState } from 'react';
+import { EDITIONS, type CapsuleLook, type EditionId } from '@/data/capsule';
+import { ScrollTrigger } from '@/lib/motion';
 import { Navbar } from '@/components/Navbar';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import { MarqueeStrip } from '@/components/MarqueeStrip';
@@ -11,9 +12,12 @@ import { BackCoverFooter } from '@/components/BackCoverFooter';
 import { QuickViewDialog } from '@/components/QuickViewDialog';
 
 export function App() {
+  const [editionId, setEditionId] = useState<EditionId>('1023');
   const [heroIndex, setHeroIndex] = useState(0);
   const [navScrolled, setNavScrolled] = useState(false);
   const [quickViewLook, setQuickViewLook] = useState<CapsuleLook | null>(null);
+
+  const edition = EDITIONS[editionId];
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,32 +29,70 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const activeHeroLook = CAPSULE_LOOKS[heroIndex] ?? CAPSULE_LOOKS[0];
+  const handleChangeEdition = useCallback((nextId: EditionId) => {
+    setEditionId((prev) => {
+      if (prev === nextId) return prev;
+      return nextId;
+    });
+    setHeroIndex(0);
+    setQuickViewLook(null);
+    window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    window.setTimeout(() => ScrollTrigger.refresh(), 280);
+  }, []);
+
+  const activeHeroLook = edition.heroLooks[heroIndex] ?? edition.heroLooks[0];
 
   return (
     <div className="min-h-dvh bg-[#FAF7F2] text-[#1F1B1A]">
-      <Navbar scrolled={navScrolled} heroInk={activeHeroLook.heroInkClass} />
+      <Navbar
+        scrolled={navScrolled}
+        heroInk={activeHeroLook.heroInkClass}
+        editionId={editionId}
+        officialUrl={edition.officialUrl}
+        onChangeEdition={handleChangeEdition}
+      />
 
       <main>
         <HeroCarousel
-          looks={CAPSULE_LOOKS}
+          key={`hero-${editionId}`}
+          looks={edition.heroLooks}
+          officialUrl={edition.officialUrl}
           activeIndex={heroIndex}
           onChangeIndex={setHeroIndex}
           onQuickView={setQuickViewLook}
         />
 
-        <MarqueeStrip />
+        <MarqueeStrip items={edition.marqueeItems} />
 
-        <DropSheet looks={CAPSULE_LOOKS} onQuickView={setQuickViewLook} />
+        <DropSheet
+          key={`drop-${editionId}`}
+          looks={edition.looks}
+          subtitle={edition.dropSubtitle}
+          editionId={editionId}
+          onChangeEdition={handleChangeEdition}
+          onQuickView={setQuickViewLook}
+        />
 
-        <LookbookArchive />
+        <LookbookArchive
+          key={`archive-${editionId}`}
+          photos={edition.archive}
+          subtitle={edition.archiveSubtitle}
+          editionId={editionId}
+          onChangeEdition={handleChangeEdition}
+        />
 
         <CraftShowcase />
 
-        <TypeCollisionCta />
+        <TypeCollisionCta
+          officialUrl={edition.officialUrl}
+          eyebrow={edition.eyebrow}
+        />
       </main>
 
-      <BackCoverFooter />
+      <BackCoverFooter
+        officialUrl={edition.officialUrl}
+        editionLabel={edition.shortLabel}
+      />
 
       <QuickViewDialog look={quickViewLook} onClose={() => setQuickViewLook(null)} />
     </div>

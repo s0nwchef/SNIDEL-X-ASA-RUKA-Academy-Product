@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { SNIDEL_LINKS, type CapsuleLook } from '@/data/capsule';
+import { type CapsuleLook } from '@/data/capsule';
 import { gsap, GSAP_EDITORIAL_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 import { EditorialMediaFrame } from './EditorialMediaFrame';
 
 interface HeroCarouselProps {
   looks: CapsuleLook[];
+  officialUrl: string;
   activeIndex: number;
   onChangeIndex: (index: number) => void;
   onQuickView: (look: CapsuleLook) => void;
@@ -13,6 +14,7 @@ interface HeroCarouselProps {
 
 export function HeroCarousel({
   looks,
+  officialUrl,
   activeIndex,
   onChangeIndex,
   onQuickView,
@@ -312,7 +314,7 @@ export function HeroCarousel({
             </button>
 
             <a
-              href={SNIDEL_LINKS.mySelectFeature}
+              href={officialUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 border-b border-[#1F1B1A]/60 pb-1 text-[11px] font-semibold tracking-[0.22em] text-[#1F1B1A] uppercase transition-[opacity,border-color] duration-200 hover:border-[#1F1B1A] hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F1B1A]"

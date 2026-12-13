@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { LOOKBOOK_ARCHIVE, type LookbookPhoto } from '@/data/capsule';
+import { LOOKBOOK_ARCHIVE, type EditionId, type LookbookPhoto } from '@/data/capsule';
 import { EDITORIAL_EASE } from '@/lib/motion';
 import { ArchiveMorphCard } from './ArchiveMorphCard';
+import { EditionSwitcher } from './EditionSwitcher';
 import { EditorialImage } from './EditorialImage';
 
 type ArchiveFilter = 'ALL' | 'DUO' | 'ASA' | 'RUKA';
@@ -15,13 +16,25 @@ const TAG_BADGE_COLORS: Record<LookbookPhoto['tag'], string> = {
   RUKA: '#DDD4EC',
 };
 
-export function LookbookArchive() {
+interface LookbookArchiveProps {
+  photos?: LookbookPhoto[];
+  subtitle?: string;
+  editionId: EditionId;
+  onChangeEdition: (id: EditionId) => void;
+}
+
+export function LookbookArchive({
+  photos: sourcePhotos = LOOKBOOK_ARCHIVE,
+  subtitle = 'SNIDEL Official Campaign · My Select Editorial',
+  editionId,
+  onChangeEdition,
+}: LookbookArchiveProps) {
   const [filter, setFilter] = useState<ArchiveFilter>('ALL');
   const [activePhoto, setActivePhoto] = useState<LookbookPhoto | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const photos =
-    filter === 'ALL' ? LOOKBOOK_ARCHIVE : LOOKBOOK_ARCHIVE.filter((p) => p.tag === filter);
+    filter === 'ALL' ? sourcePhotos : sourcePhotos.filter((p) => p.tag === filter);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -50,7 +63,7 @@ export function LookbookArchive() {
       <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
         <div>
           <span className="block text-[11px] font-medium tracking-[0.26em] text-[#7A6658] uppercase">
-            SNIDEL Official Campaign · My Select Editorial
+            {subtitle}
           </span>
           <h2
             className="mt-2 font-display font-normal leading-[0.9] text-[#1F1B1A] uppercase"
@@ -60,26 +73,30 @@ export function LookbookArchive() {
           </h2>
         </div>
 
-        <div role="tablist" aria-label="Filter lookbook photos" className="flex flex-wrap gap-2">
-          {ARCHIVE_FILTERS.map((f) => {
-            const active = filter === f;
-            return (
-              <button
-                key={f}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(f)}
-                className={`cursor-pointer rounded-full border px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors duration-200 ${
-                  active
-                    ? 'border-[#1F1B1A] bg-[#1F1B1A] text-[#FAF7F2]'
-                    : 'border-[#D4C9BC] bg-[#FAF7F2]/80 text-[#4A4340] hover:border-[#1F1B1A] hover:text-[#1F1B1A]'
-                }`}
-              >
-                {f}
-              </button>
-            );
-          })}
+        <div className="flex flex-col items-start gap-3 sm:items-end">
+          <EditionSwitcher variant="section" editionId={editionId} onChange={onChangeEdition} />
+
+          <div role="tablist" aria-label="Filter lookbook photos" className="flex flex-wrap gap-2">
+            {ARCHIVE_FILTERS.map((f) => {
+              const active = filter === f;
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(f)}
+                  className={`cursor-pointer rounded-full border px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors duration-200 ${
+                    active
+                      ? 'border-[#1F1B1A] bg-[#1F1B1A] text-[#FAF7F2]'
+                      : 'border-[#D4C9BC] bg-[#FAF7F2]/80 text-[#4A4340] hover:border-[#1F1B1A] hover:text-[#1F1B1A]'
+                  }`}
+                >
+                  {f}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

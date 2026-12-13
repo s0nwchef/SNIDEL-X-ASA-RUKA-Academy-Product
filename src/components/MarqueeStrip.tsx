@@ -1,7 +1,11 @@
 import { MARQUEE_ITEMS } from '@/data/capsule';
 
-export function MarqueeStrip() {
-  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+interface MarqueeStripProps {
+  items?: { text: string; color: string }[];
+}
+
+export function MarqueeStrip({ items = MARQUEE_ITEMS }: MarqueeStripProps) {
+  const repeated = [...items, ...items, ...items, ...items];
 
   return (
     <div

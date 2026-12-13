@@ -3,7 +3,15 @@ import { ArrowUpRight } from 'lucide-react';
 import { SNIDEL_LINKS } from '@/data/capsule';
 import { gsap, GSAP_EDITORIAL_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 
-export function TypeCollisionCta() {
+interface TypeCollisionCtaProps {
+  officialUrl?: string;
+  eyebrow?: string;
+}
+
+export function TypeCollisionCta({
+  officialUrl = SNIDEL_LINKS.mySelectFeature,
+  eyebrow = 'AW26 · MY SELECT — Editorial Tribute',
+}: TypeCollisionCtaProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -74,7 +82,7 @@ export function TypeCollisionCta() {
 
       {/* Top eyebrow */}
       <div className="relative z-10 flex items-center justify-between text-[11px] font-medium tracking-[0.26em] text-[#7A6658] uppercase">
-        <span>AW26 · MY SELECT — Editorial Tribute</span>
+        <span>{eyebrow}</span>
         <span className="hidden sm:inline">SNIDEL × BABYMONSTER</span>
       </div>
 
@@ -130,7 +138,7 @@ export function TypeCollisionCta() {
         {/* SNIDEL Editorial Seal External CTA */}
         <div className="cta-sticker-parallax mt-10 flex justify-center sm:mt-8">
           <a
-            href={SNIDEL_LINKS.mySelectFeature}
+            href={officialUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="snidel-seal animate-sticker-wobble inline-flex items-center gap-3 rounded-full border border-[#1F1B1A] bg-[#1F1B1A] px-11 py-4 text-xs font-semibold tracking-[0.24em] text-[#FAF7F2] uppercase transition-[background-color,border-color,transform] duration-300 hover:scale-105 hover:border-[#9E5A69] hover:bg-[#9E5A69] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F1B1A]"
