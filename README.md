@@ -1,4 +1,4 @@
-# SNIDEL × BABYMONSTER (RUKA & ASA) — MY SELECT
+# SNIDEL × BABYMONSTER (RUKA & ASA) - MY SELECT
 
 An unofficial, non-commercial Japanese **"Street × Formal"** editorial lookbook experience inspired by **SNIDEL** (`MY SELECT STARRING BABYMONSTER RUKA ASA`), combining soft ivory neutrals, earthy greige/mocha tones, gentle pastels, and physics-driven scroll & hover choreography.
 
@@ -10,7 +10,7 @@ An unofficial, non-commercial Japanese **"Street × Formal"** editorial lookbook
 
 ## Demo Walkthrough
 
-[![SNIDEL × BABYMONSTER RUKA & ASA — Interactive Walkthrough](./docs/demo.webp)](https://snidel-asa-ruka.vercel.app)
+[![SNIDEL × BABYMONSTER RUKA & ASA - Interactive Walkthrough](./docs/demo.webp)](https://snidel-asa-ruka.vercel.app)
 
 > **Full HD Video:** [Download / Watch `docs/demo.mp4` (1280×720, H.264, 3.58 MB)](./docs/demo.mp4)
 
@@ -23,7 +23,7 @@ GitHub renders `./docs/demo.webp` inline automatically on the repository front p
 
 ---
 
-## Design System — Japanese "Street × Formal"
+## Design System - Japanese "Street × Formal"
 
 | Role | Tokens | Hex |
 | --- | --- | --- |
