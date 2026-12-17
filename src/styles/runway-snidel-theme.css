@@ -1,0 +1,278 @@
+runway-section,
+.rw-scope {
+  --rw-c-stage: #FAF7F2;
+  --rw-c-panel: #F3EDE4;
+  --rw-c-text: #1F1B1A;
+  --rw-c-muted: #4A4340;
+  --rw-c-accent: #7A6658;
+  --rw-c-on-accent: #FAF7F2;
+  --rw-c-line: #D4C9BC;
+  --rw-card: #EAE1D5;
+  --rw-hf: "Cormorant Garamond", Georgia, serif;
+  --rw-hw: 400;
+  --rw-btn-bg: #1F1B1A;
+  --rw-btn-fg: #FAF7F2;
+  --rw-btn-radius: 2px;
+  --rw-thumb-radius: 2px;
+  --rw-add-radius: 50%;
+  --rw-pill-radius: 2px;
+  --rw-panel-pad-d: 28px;
+  --rw-panel-pad-m: 18px;
+  --rw-pt-size-d: 14px;
+  --rw-pt-size-m: 13px;
+  --rw-price-d: 12px;
+  --rw-price-m: 12px;
+}
+
+runway-section {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  background-color: var(--rw-c-panel);
+  color: var(--rw-c-text);
+}
+
+.rw-scope {
+  color: var(--rw-c-text);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__cta,
+:where(runway-section, .rw-sheet-host) .rw__add {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:where(runway-section, .rw-sheet-host) .rw__cta {
+  min-height: 56px;
+  border: 1px solid var(--rw-c-text);
+  border-radius: 2px;
+  background: var(--rw-c-text);
+  color: var(--rw-c-on-accent);
+  padding-inline: 24px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  :where(runway-section, .rw-sheet-host) .rw__cta:not(:disabled):hover {
+    transform: translateY(-1px);
+    background: var(--rw-c-accent);
+    border-color: var(--rw-c-accent);
+    box-shadow: 0 8px 22px -14px rgb(31 27 26 / 45%);
+  }
+}
+
+:where(runway-section, .rw-sheet-host) .rw__cta:active {
+  transform: scale(0.99);
+}
+
+:where(runway-section, .rw-sheet-host) .rw__cta:disabled {
+  opacity: 0.56;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__add {
+  border-radius: 50%;
+  color: var(--rw-c-text);
+}
+
+:where(runway-section, .rw-sheet-host) .rw__add::after {
+  border-color: var(--rw-c-accent);
+}
+
+@media (hover: hover) {
+  :where(runway-section, .rw-sheet-host) .rw__add:hover {
+    color: var(--rw-c-accent);
+  }
+}
+
+:where(runway-section, .rw-sheet-host) .rw__item {
+  border-radius: 2px;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__item::after {
+  background: var(--rw-c-line);
+  transition-duration: 0.35s;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__media {
+  border-radius: 2px;
+  background: var(--rw-card);
+}
+
+:where(runway-section, .rw-sheet-host) .rw__name {
+  color: var(--rw-c-text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: var(--rw-pt-size);
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__type {
+  color: var(--rw-c-accent);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__price {
+  color: var(--rw-c-muted);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--rw-price);
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__bundle-price,
+:where(runway-section, .rw-sheet-host) .rw__bundle-price s,
+:where(runway-section, .rw-sheet-host) .rw__bundle-price strong {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.rw-sheet-host .rw__picker-price {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__cta-m {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:where(.rw-scope) #bag-total {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__bundle {
+  border-color: var(--rw-c-line);
+}
+
+:where(runway-section, .rw-sheet-host) .rw__bundle-title,
+:where(runway-section, .rw-sheet-host) .rw__mhead-title {
+  color: var(--rw-c-text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__bundle-note {
+  color: var(--rw-c-muted);
+}
+
+:where(runway-section, .rw-sheet-host) .rw__num {
+  background: rgb(250 247 242 / 92%);
+  color: var(--rw-c-text);
+}
+
+:where(runway-section, .rw-sheet-host) .rw__pill-label {
+  border-color: var(--rw-c-line);
+  border-radius: 2px;
+}
+
+:where(runway-section, .rw-sheet-host) .rw__pill input:checked + .rw__pill-label {
+  border-color: var(--rw-c-text);
+  background: var(--rw-c-text);
+  color: var(--rw-c-on-accent);
+}
+
+:where(runway-section, .rw-sheet-host) .rw__confirm {
+  border-radius: 2px;
+  background: var(--rw-c-text);
+  color: var(--rw-c-on-accent);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rw-scope #bag-dialog {
+  border-color: var(--rw-c-line);
+  border-radius: 2px;
+  background: var(--rw-c-stage);
+  color: var(--rw-c-text);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.rw-scope #bag-dialog::backdrop,
+runway-section dialog::backdrop,
+.rw-sheet-host dialog::backdrop {
+  background: rgb(31 27 26 / 48%);
+  backdrop-filter: blur(5px);
+}
+
+.rw-scope #export-bag {
+  border-radius: 2px;
+  background: var(--rw-c-text);
+  color: var(--rw-c-on-accent);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rw-scope #close-bag,
+.rw-scope .bag-remove {
+  color: var(--rw-c-text);
+}
+
+@media (max-width: 749px) {
+  runway-section,
+  .rw-scope {
+    --rw-panel-pad: var(--rw-panel-pad-m);
+    --rw-panel-pad-d: 18px;
+    --rw-h-m: 26px;
+    --rw-thumb-m: 64px;
+  }
+
+  :where(runway-section, .rw-sheet-host) .rw__cta {
+    min-height: 52px;
+    padding-inline: 18px;
+    font-size: 11px;
+  }
+
+  :where(runway-section, .rw-sheet-host) .rw__item {
+    border-radius: 0;
+  }
+
+  :where(runway-section, .rw-sheet-host) .rw__name {
+    font-size: 14px;
+  }
+
+  :where(runway-section, .rw-sheet-host) .rw__type {
+    font-size: 8px;
+  }
+
+  :where(runway-section, .rw-sheet-host) .rw__price {
+    font-size: 11px;
+  }
+
+  .rw-scope #bag-dialog {
+    padding: 20px;
+    width: min(560px, calc(100vw - 24px));
+  }
+}
+
+:where(runway-section, .rw-sheet-host) .rw__hero.is-on [data-model-image] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  runway-section *,
+  runway-section *::before,
+  runway-section *::after,
+  .rw-sheet-host *,
+  .rw-sheet-host *::before,
+  .rw-sheet-host *::after,
+  .rw-scope *,
+  .rw-scope *::before,
+  .rw-scope *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -23,7 +23,6 @@ export function HeroCarousel({
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const textGroupRef = useRef<HTMLDivElement>(null);
   const prevIndexRef = useRef<number>(activeIndex);
-  const wheelLockRef = useRef<boolean>(false);
   const touchStartX = useRef<number | null>(null);
   const [dotsHidden, setDotsHidden] = useState(false);
 
@@ -157,34 +156,12 @@ export function HeroCarousel({
     }
   }, [activeIndex]);
 
-  // Desktop wheel interception while pinned at top of #hero (with 650ms cooldown lock)
   useEffect(() => {
-    const heroEl = sectionRef.current;
-    if (!heroEl) return;
+    if (looks.length <= 1 || prefersReducedMotion()) return;
 
-    const onWheel = (e: WheelEvent) => {
-      if (window.innerWidth < 1024 || window.scrollY > 8) return;
-      if (Math.abs(e.deltaY) < 18) return;
-
-      const goingDown = e.deltaY > 0;
-      const goingUp = e.deltaY < 0;
-
-      if (goingDown && activeIndex >= looks.length - 1) return;
-      if (goingUp && activeIndex <= 0) return;
-
-      e.preventDefault();
-      if (wheelLockRef.current) return;
-
-      wheelLockRef.current = true;
-      onChangeIndex(activeIndex + (goingDown ? 1 : -1));
-      window.setTimeout(() => {
-        wheelLockRef.current = false;
-      }, 650);
-    };
-
-    heroEl.addEventListener('wheel', onWheel, { passive: false });
-    return () => heroEl.removeEventListener('wheel', onWheel);
-  }, [activeIndex, looks.length, onChangeIndex]);
+    const intervalId = window.setInterval(() => stepSlide(1), 3000);
+    return () => window.clearInterval(intervalId);
+  }, [looks.length, stepSlide]);
 
   // Hide fixed hero dots once scrolled past #hero
   useEffect(() => {

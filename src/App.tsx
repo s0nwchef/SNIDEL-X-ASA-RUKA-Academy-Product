@@ -5,7 +5,7 @@ import { prefersReducedMotion, ScrollTrigger } from '@/lib/motion';
 import { Navbar } from '@/components/Navbar';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import { MarqueeStrip } from '@/components/MarqueeStrip';
-import { DropSheet } from '@/components/DropSheet';
+import { RunwayShowcase } from '@/components/RunwayShowcase';
 import { LookbookArchive } from '@/components/LookbookArchive';
 import { CraftShowcase } from '@/components/CraftShowcase';
 import { TypeCollisionCta } from '@/components/TypeCollisionCta';
@@ -155,6 +155,15 @@ export function App() {
     [editionId]
   );
 
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    const timeout = window.setTimeout(() => ScrollTrigger.refresh(), 280);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+    };
+  }, [editionId]);
+
   const activeHeroLook = edition.heroLooks[heroIndex] ?? edition.heroLooks[0];
 
   return (
@@ -179,13 +188,10 @@ export function App() {
 
         <MarqueeStrip items={edition.marqueeItems} />
 
-        <DropSheet
-          key={`drop-${editionId}`}
-          looks={edition.looks}
-          subtitle={edition.dropSubtitle}
+        <RunwayShowcase
+          key={`runway-${editionId}`}
           editionId={editionId}
           onChangeEdition={handleChangeEdition}
-          onQuickView={setQuickViewLook}
         />
 
         <LookbookArchive

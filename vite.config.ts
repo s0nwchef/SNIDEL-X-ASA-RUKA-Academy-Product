@@ -19,6 +19,7 @@ export default defineConfig({
           'vendor-react': ['react', 'react-dom'],
           'vendor-gsap': ['gsap', '@gsap/react'],
           'vendor-motion': ['motion'],
+          runway: ['./src/runway/main.js'],
         },
       },
     },
